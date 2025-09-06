@@ -11,8 +11,8 @@ class GroqLLM:
     def get_llm(self):
         try:
             os.environ["GROQ_API_KEY"] = self.groq_api_key
-            llm = ChatGroq(api_key=self.groq_api_key, model="groq-3.5-turbo")
+            llm = ChatGroq(api_key=self.groq_api_key, model="llama-3.3-70b-versatile")
             return llm
         except Exception as e:
-            ValueError(f"Error occurred while getting LLM: {e}")
-            
+            raise ValueError(f"Error occurred while getting LLM: {e}")
+

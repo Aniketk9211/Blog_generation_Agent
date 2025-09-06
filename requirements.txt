@@ -3,7 +3,6 @@ langgraph
 langchain_community
 langchain_core
 langchain_groq
-langchain-cli[inmem]
 fastapi
 uvicorn
 watchdog
