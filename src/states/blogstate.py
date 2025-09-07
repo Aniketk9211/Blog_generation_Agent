@@ -8,3 +8,4 @@ class Blog(BaseModel):
 class BlogState(TypedDict):
     topic: str
     blog: Blog
+    language: str

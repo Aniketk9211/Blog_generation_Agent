@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
 from dotenv import load_dotenv
 import os
 import uvicorn
@@ -16,8 +16,10 @@ async def generate_blog(request: Request):
     try:
         data = await request.json()
         topic = data.get("topic","")
+        language = data.get("language","")
         state = {
             "topic": topic,
+            "language": language.lower()
         }
 
         # initialize LLM
@@ -25,13 +27,17 @@ async def generate_blog(request: Request):
 
         # initialize graph
         graph_builder = GraphBuilder(llm)
-        if topic: 
+        if topic and not language: 
             graph = graph_builder.get_graph(usecase="topic")
+            result = graph.invoke(state)
+        elif language:
+            graph = graph_builder.get_graph(usecase="language")
             result = graph.invoke(state)
 
         return {"result": result}
     except Exception as e:
         print(f"error {e}")
+        raise HTTPException(status_code=500, detail=str(e))
         return {"error": str(e)}
     
 
